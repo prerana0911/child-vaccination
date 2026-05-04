@@ -1,0 +1,69 @@
+<h2 class="mb-3">Manage Companies</h2>
+<div *ngIf="success" class="alert alert-success alert-dismissible fade show">
+  {{ success }}
+  <button type="button" class="btn-close" (click)="success= ''"></button>
+</div>
+
+<div *ngIf="error" class="alert alert-danger alert-dismissible fade show">
+  {{ error }}
+  <button type="button" class="btn-close" (click)="error = ''"></button>
+</div>
+
+<div class="card p-3 shadow-sm mb-4">
+  <h4>{{ isEdit ? 'Edit Company' : 'Add New Company' }}</h4>
+  <div class="row mt-3">
+
+    <div class="col-md-6 mb-3">
+      <label>Company Name</label>
+      <input class="form-control" [(ngModel)]="newCompany.name">
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label>logo</label>
+     <input #fileInput type="file" class="form-control" (change)="onLogoSelected($event)">
+
+    <div class="col-md-6 mb-3" *ngIf="logoPreview"> 
+      <label>Preview</label><br>
+      <img [src]="logoPreview" class="img-thumbnail" style="width: 120px;">
+    </div>
+
+    <div class="col-12 mt-2">
+      <button class="btn btn-primary me-2" [disabled]="!newCompany.name" *ngIf="!isEdit" (click)="addCompany()">Add</button>
+      <button class="btn btn-success me-2" [disabled]="!newCompany.name" *ngIf="isEdit" (click)="updateCompany()">Update</button>
+      <button class="btn btn-secondary me-2" (click)="resetForm()">Clear</button>
+    </div>
+
+  </div>
+</div>
+
+<table class="table table-bordered shadow-sm">
+  <thead class="table-light">
+    <tr>
+      <th>ID</th>
+      <th>Logo</th>
+      <th>Name</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let c of companies">
+      <td>{{ c.id }}</td>
+      <td><img [src]="c.logoUrl || 'https://via.placeholder.com/70'"
+     class="img-thumbnail"
+     style="width: 70px; height: 70px;"></td>
+      <td>{{ c.name }}</td>
+      <td>
+        
+      <button class="btn btn-sm btn-warning" (click)="editCompany(c)">Edit</button>
+      <button class="btn btn-sm btn-danger ms-1" (click)="deleteCompany(c.id!)">Delete</button>
+      </td>
+    </tr>
+    <tr *ngIf="companies.length === 0">
+    <td colspan="4" class="text-center text-muted">
+      No companies found
+    </td>
+  </tr>
+
+  </tbody>
+</table>
+	

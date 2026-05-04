@@ -1,0 +1,67 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center position-relative overflow-hidden" style="background-color: var(--bg-color);">
+  <!-- Abstract Background Elements -->
+  <div class="position-absolute top-0 start-0 w-100 h-100" style="z-index: 0; opacity: 0.1; background: radial-gradient(circle at top right, var(--success-color) 0%, transparent 40%), radial-gradient(circle at bottom left, var(--primary-color) 0%, transparent 40%); pointer-events: none;"></div>
+
+  <div class="container position-relative" style="z-index: 1;">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-5">
+        
+        <!-- Logo Header -->
+        <div class="text-center mb-4 fade-in-up">
+          <a routerLink="/home" class="text-decoration-none d-inline-block">
+            <img src="assets/logo/logo.png" alt="Logo" height="60" class="rounded-circle shadow-sm mb-3">
+            <h3 class="fw-bold text-success mb-0">Child Vaccination</h3>
+            <p class="text-secondary small">Hospital & Provider Portal</p>
+          </a>
+        </div>
+
+        <!-- Login Card -->
+        <div class="card border-0 shadow-lg rounded-4 fade-in-up" style="animation-delay: 0.1s;">
+          <div class="card-body p-4 p-md-5">
+            <h4 class="fw-bold mb-4 text-center">Provider Login</h4>
+
+            <div *ngIf="error" class="alert alert-danger border-0 bg-danger-subtle text-danger rounded-3 mb-4">
+              <i class="bi bi-exclamation-circle-fill me-2"></i> {{ error }}
+            </div>
+
+            <form>
+              <div class="mb-4">
+                <label class="form-label small fw-bold text-secondary">Work Email</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-0"><i class="bi bi-envelope text-secondary"></i></span>
+                  <input type="email" [(ngModel)]="loginData.email" name="email" class="form-control bg-light border-0 py-2" placeholder="hospital@example.com">
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <div class="d-flex justify-content-between">
+                  <label class="form-label small fw-bold text-secondary">Password</label>
+                  <a href="#" class="small text-success text-decoration-none">Forgot password?</a>
+                </div>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-0"><i class="bi bi-lock text-secondary"></i></span>
+                  <input type="password" [(ngModel)]="loginData.password" name="password" class="form-control bg-light border-0 py-2" placeholder="Enter your password">
+                </div>
+              </div>
+
+              <button type="button" (click)="login()" class="btn btn-success w-100 py-3 mt-2 text-uppercase tracking-wide shadow-sm rounded-pill fw-bold" style="transition: all 0.3s; box-shadow: 0 4px 14px 0 rgba(25, 135, 84, 0.39);">
+                Login as Hospital
+              </button>
+            </form>
+
+            <div class="text-center mt-4 pt-3 border-top opacity-75">
+              <p class="small text-secondary mb-0">
+                Want to partner with us? <a routerLink="/hospital-register" class="text-success fw-bold text-decoration-none">Register Hospital</a>
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="text-center mt-4">
+          <a routerLink="/home" class="text-secondary small text-decoration-none"><i class="bi bi-arrow-left me-1"></i> Back to Home</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

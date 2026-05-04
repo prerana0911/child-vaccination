@@ -1,0 +1,38 @@
+<div class="container-fluid mt-4 px-4">
+
+  <h2 class="text-center mb-4">
+    Search Your Nearest Vaccine Center
+  </h2>
+
+  <div class="row justify-content-center mb-4">
+    <div class="col-md-6">
+      <div class="input-group input-group-lg shadow-sm rounded-pill overflow-hidden">
+        <span class="input-group-text bg-white border-0 ps-4"><i class="bi bi-geo-alt text-secondary"></i></span>
+        <select class="form-select border-0 bg-white py-2" [(ngModel)]="selectedCityId" (change)="searchHospital()">
+          <option [ngValue]="null">Search in all Cities</option>
+          <option *ngFor="let c of cities" [ngValue]="c.id">
+            {{ c.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-4 col-md-4 col-sm-6 mb-4" *ngFor="let h of hospitals">
+      <div class="card h-100 shadow-sm">
+        <img [src]="h.image" class="card-img-top" style="height:220px; object-fit:cover;">
+
+        <div class="card-body">
+          <h5>{{ h.name }}</h5>
+
+          <p><strong>Address:</strong><br>{{ h.address }}</p>
+
+          <p><strong>Contact:</strong> {{ h.contactNo }}</p>
+          <p><strong>Email:</strong> {{ h.email }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

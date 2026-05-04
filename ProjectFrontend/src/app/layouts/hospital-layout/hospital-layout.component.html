@@ -1,0 +1,71 @@
+<div class="d-flex flex-column min-vh-100 bg-light">
+
+  
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+
+      <a class="navbar-brand fw-bold text-primary">Hospital Panel</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+
+        <ul class="navbar-nav fw-medium me-auto">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="">Home</a>
+          </li>    
+          
+        
+      
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/hospital/hospital-profile">Edit Profile</a>
+          </li>    
+          
+        
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/hospital/add-vaccine">Add Vaccine</a>
+          </li>    
+          
+        
+          <li class="nav-item">
+            <a class="nav-link" >View Appointment</a>
+          </li>    
+              
+          
+       
+          <li class="nav-item">
+            <a class="nav-link">Notification</a>
+          </li>    
+          
+          <li class="nav-item">
+            <a class="nav-link">Get Feedback</a>
+          </li>    
+          
+        </ul>
+
+
+
+        
+        <ul class="navbar-nav fw-medium align-items-center ms-auto" >
+        
+           <button (click)="logout()" class="btn btn-outline-warning">
+                  LogOut
+            </button>
+        </ul>
+
+         
+
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="container flex-grow-1 d-flex justify-content-center align-items-center">
+    <div class="w-100" style="max-width: 500px;">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+</div>

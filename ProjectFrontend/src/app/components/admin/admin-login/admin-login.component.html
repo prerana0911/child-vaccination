@@ -1,0 +1,38 @@
+<div class="admin-login-wrapper">
+  <div class="admin-login-container">
+    <div class="login-card shadow-lg">
+      <div class="card-body p-5">
+        <div class="text-center mb-4">
+          <div class="brand-icon mb-3">
+            <i class="bi bi-shield-lock text-primary fs-1"></i>
+          </div>
+          <h3 class="card-title fw-bold text-dark mb-1">Admin Portal</h3>
+          <p class="text-muted">Secure access for administrators</p>
+        </div>
+
+        <div *ngIf="message" class="alert alert-danger shadow-sm d-flex align-items-center">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          <div>{{ message }}</div>
+        </div>
+
+        <div class="mb-4 form-floating">
+          <input type="email" [(ngModel)]="loginRequest.username" class="form-control custom-input" id="username" placeholder="username" />
+          <label for="username">username</label>
+        </div>
+
+        <div class="mb-4 form-floating">
+          <input type="password" [(ngModel)]="loginRequest.password" class="form-control custom-input" id="adminPassword" placeholder="Password" />
+          <label for="adminPassword">Password</label>
+        </div>
+
+        <button (click)="login()" class="btn btn-primary w-100 py-3 fw-bold login-btn" [disabled]="isLoading">
+            <span *ngIf="!isLoading">Secure Login</span>
+            <span *ngIf="isLoading" class="d-flex align-items-center justify-content-center">
+              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              Authenticating...
+            </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

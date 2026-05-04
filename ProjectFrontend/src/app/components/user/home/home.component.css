@@ -1,0 +1,78 @@
+/* Hero Image Floating Effect */
+.hero-image-container {
+  padding: 2rem;
+}
+
+.hero-img {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Floating Feature Cards */
+.floating-card {
+  position: absolute;
+  animation: float-delayed 7s ease-in-out infinite;
+}
+
+.top-left {
+  top: 5%;
+  left: -5%;
+}
+
+.bottom-right {
+  bottom: 5%;
+  right: -5%;
+}
+
+@keyframes float-delayed {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Animations for Fade In */
+.fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Utility classes */
+.tracking-wide {
+  letter-spacing: 2px;
+}
+
+/* Partner logos */
+.partner-logo {
+  filter: grayscale(100%);
+  opacity: 0.6;
+  transition: var(--transition-normal);
+}
+
+.partner-logo:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+  .top-left, .bottom-right {
+    display: none; /* Hide floating cards on smaller screens to prevent overflow */
+  }
+}

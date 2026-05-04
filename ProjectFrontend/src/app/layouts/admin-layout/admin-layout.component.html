@@ -1,0 +1,94 @@
+<div class="admin-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.collapsed]="isSidebarCollapsed">
+    <div class="sidebar-header d-flex align-items-center justify-content-between">
+      <div class="brand d-flex align-items-center" *ngIf="!isSidebarCollapsed">
+        <i class="bi bi-shield-plus text-primary fs-3 me-2"></i>
+        <span class="fs-5 fw-bold text-white">AdminPortal</span>
+      </div>
+      <div class="brand-icon-only text-center w-100" *ngIf="isSidebarCollapsed">
+        <i class="bi bi-shield-plus text-primary fs-3"></i>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav mt-4">
+      <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-item">
+        <i class="bi bi-grid-1x2-fill"></i>
+        <span class="nav-text" *ngIf="!isSidebarCollapsed">Dashboard</span>
+      </a>
+      <!-- Assuming Products and Orders are not implemented yet but leaving them -->
+      <a routerLink="/admin/products" routerLinkActive="active" class="nav-item">
+        <i class="bi bi-box-seam-fill"></i>
+        <span class="nav-text" *ngIf="!isSidebarCollapsed">Products</span>
+      </a>
+      <a routerLink="/admin/categories" routerLinkActive="active" class="nav-item">
+        <i class="bi bi-tags-fill"></i>
+        <span class="nav-text" *ngIf="!isSidebarCollapsed">Categories</span>
+      </a>
+      <a routerLink="/admin/company" routerLinkActive="active" class="nav-item">
+        <i class="bi bi-building-fill"></i>
+        <span class="nav-text" *ngIf="!isSidebarCollapsed">Companies</span>
+      </a>
+      <a routerLink="/admin/city" routerLinkActive="active" class="nav-item">
+        <i class="bi bi-geo-alt-fill"></i>
+        <span class="nav-text" *ngIf="!isSidebarCollapsed">Cities</span>
+      </a>
+      <a routerLink="/admin/orders" routerLinkActive="active" class="nav-item">
+        <i class="bi bi-cart-check-fill"></i>
+        <span class="nav-text" *ngIf="!isSidebarCollapsed">Orders</span>
+      </a>
+      <a routerLink="/admin/feedback" routerLinkActive="active" class="nav-item">
+        <i class="bi bi-chat-square-text-fill"></i>
+        <span class="nav-text" *ngIf="!isSidebarCollapsed">Feedback</span>
+      </a>
+      <a routerLink="/admin/enquiries" routerLinkActive="active" class="nav-item">
+        <i class="bi bi-question-circle-fill"></i>
+        <span class="nav-text" *ngIf="!isSidebarCollapsed">Enquiries</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer mt-auto">
+      <button class="btn btn-danger w-100 d-flex align-items-center justify-content-center" (click)="logout()">
+        <i class="bi bi-box-arrow-right"></i>
+        <span class="ms-2" *ngIf="!isSidebarCollapsed">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" [class.expanded]="isSidebarCollapsed">
+    <!-- Topbar -->
+    <header class="topbar d-flex align-items-center justify-content-between shadow-sm">
+      <div class="d-flex align-items-center">
+        <button class="btn btn-light toggle-btn me-3" (click)="toggleSidebar()">
+          <i class="bi" [ngClass]="isSidebarCollapsed ? 'bi-text-indent-left' : 'bi-text-indent-right'"></i>
+        </button>
+        <h4 class="mb-0 fw-bold text-dark d-none d-md-block">Overview</h4>
+      </div>
+      
+      <div class="topbar-right d-flex align-items-center">
+        <div class="dropdown me-3">
+          <button class="btn btn-light position-relative rounded-circle p-2">
+            <i class="bi bi-bell-fill text-muted"></i>
+            <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle">
+              <span class="visually-hidden">New alerts</span>
+            </span>
+          </button>
+        </div>
+        <div class="admin-profile d-flex align-items-center bg-light rounded-pill p-1 pe-3 border">
+          <div class="avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 35px; height: 35px;">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <span class="fw-semibold text-dark fs-6">Administrator</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <section class="content-area bg-light">
+      <div class="container-fluid py-4">
+        <router-outlet></router-outlet>
+      </div>
+    </section>
+  </main>
+</div>

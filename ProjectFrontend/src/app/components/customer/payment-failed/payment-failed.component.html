@@ -1,0 +1,30 @@
+<div class="container">
+
+  <!-- Loading -->
+  <div *ngIf="loading">
+    <h3>Checking Payment Status...</h3>
+  </div>
+
+  <!-- Failure -->
+  <div *ngIf="!loading">
+
+    <h2 style="color:red;"> Payment Failed</h2>
+
+    <hr>
+
+    <p>{{ errorMessage }}</p>
+
+    <p><b>Session ID:</b> {{ sessionId }}</p>
+
+    <hr>
+
+    <p>Please try again or choose another payment method.</p>
+
+    <!-- etry Button -->
+    <button (click)="router.navigate(['/appointments'])">
+      Try Again
+    </button>
+
+  </div>
+
+</div>

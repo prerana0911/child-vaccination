@@ -1,0 +1,141 @@
+<div class="d-flex flex-column min-vh-100 bg-light main-layout">
+
+  <!-- Premium Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-light glass-effect sticky-top shadow-sm py-3">
+    <div class="container">
+
+      <!-- Brand & Logo -->
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-primary" routerLink="/home">
+        <!-- Assuming the logo is square-ish, adjust height/width as needed -->
+        <img src="assets/logo/logo.png" alt="Child Vaccination Logo" height="40" class="rounded-circle shadow-sm">
+        <span class="fs-4 text-gradient">Child Vaccination</span>
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav fw-medium ms-auto me-4 align-items-center gap-2">
+          <li class="nav-item">
+            <a class="nav-link px-3 custom-nav-link" routerLink="/home" routerLinkActive="active-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3 custom-nav-link" routerLink="/about-us" routerLinkActive="active-link">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3 custom-nav-link" routerLink="/search-center"
+              routerLinkActive="active-link">Vaccine Centers</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3 custom-nav-link" routerLink="/book-home-vaccine" routerLinkActive="active-link">Book
+              Home Vaccine</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3 custom-nav-link" routerLink="/enquiry" routerLinkActive="active-link">Contact Us</a>
+          </li>
+        </ul>
+
+        <!-- Call to Action / Login Dropdown -->
+        <div class="dropdown">
+          <button class="btn btn-primary-custom dropdown-toggle px-4" type="button" id="loginDropdown"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle me-1"></i> Login
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-2 rounded-3" aria-labelledby="loginDropdown">
+            <li><a class="dropdown-item py-2 fw-medium" routerLink="/login"><i
+                  class="bi bi-person me-2 text-primary"></i> Parent Login</a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item py-2 fw-medium" routerLink="/hospital-login"><i
+                  class="bi bi-hospital me-2 text-success"></i> Hospital Login</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Wrapper -->
+  <main class="flex-grow-1">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Premium Footer -->
+  <footer class="footer mt-auto py-5 bg-white border-top">
+    <div class="container">
+      <div class="row gy-4">
+
+        <!-- Footer Column 1: Brand -->
+        <div class="col-lg-4 col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <img src="assets/logo/logo.png" alt="Logo" height="30" class="rounded-circle">
+            <span class="fs-5 fw-bold text-gradient">Child Vaccination</span>
+          </div>
+          <p class="text-secondary small pe-4">
+            Ensuring a healthy future for your children through accessible, reliable, and modern vaccination services.
+            Trusted by parents and top healthcare providers.
+          </p>
+          <div class="d-flex gap-3 mt-4">
+            <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <!-- Footer Column 2: Quick Links -->
+        <div class="col-lg-2 col-md-6">
+          <h6 class="fw-bold mb-3 text-dark">Quick Links</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a routerLink="/home">Home</a></li>
+            <li><a routerLink="/about-us">About Us</a></li>
+            <li><a routerLink="/search-center">Vaccine Centers</a></li>
+          </ul>
+        </div>
+
+        <!-- Footer Column 3: Services -->
+        <div class="col-lg-3 col-md-6">
+          <h6 class="fw-bold mb-3 text-dark">Our Services</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a routerLink="/book-home-vaccine">Book Home Vaccine</a></li>
+            <li><a routerLink="/hospital-register">Hospital Registration</a></li>
+            <li><a routerLink="/enquiry">Contact Us</a></li>
+            <li><a routerLink="/login">Parent Portal</a></li>
+          </ul>
+        </div>
+
+        <!-- Footer Column 4: Contact -->
+        <div class="col-lg-3 col-md-6">
+          <h6 class="fw-bold mb-3 text-dark">Contact Us</h6>
+          <ul class="list-unstyled text-secondary small">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill me-2 text-primary"></i> 123 Health Ave, Wellness City, HC
+              40010</li>
+            <li class="mb-2"><i class="bi bi-telephone-fill me-2 text-primary"></i> +1 (800) 123-4567</li>
+            <li class="mb-2"><i class="bi bi-envelope-fill me-2 text-primary"></i> support&#64;childvaccine.com</li>
+            <li class="mt-3">
+              <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i
+                  class="bi bi-clock me-1"></i> Mon-Fri: 9AM - 6PM</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <hr class="my-4 border-secondary opacity-25">
+
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-secondary small">
+        <p class="mb-0">&copy; 2026 Child Vaccination Platform. All rights reserved.</p>
+        <div class="d-flex gap-3 mt-2 mt-md-0 footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>

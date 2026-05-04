@@ -1,0 +1,40 @@
+<div class="container">
+
+  <!-- Loading -->
+  <div *ngIf="loading">
+    <h3>Verifying Stripe Payment...</h3>
+    <p>Please wait while we confirm your payment...</p>
+  </div>
+
+  <!-- Success -->
+  <div *ngIf="!loading">
+
+    <h2> Payment Successful</h2>
+
+    <hr>
+
+    <p><b> Appointment ID:</b> {{ payment?.appointment?.id }}</p>
+
+    <p><b>Vaccine:</b> {{ payment?.appointment?.vaccineName }}</p>
+
+    <p><b>Amount Paid:</b> ₹{{ payment?.amount }}</p>
+
+    <p><b>Method:</b> {{ payment?.paymentMethod }}</p>
+
+    <p><b>Transaction Ref:</b> {{ payment?.transactionRef }}</p>
+
+    <p><b>Status:</b> {{ payment?.status }}</p>
+
+    <p><b>Date:</b> {{ payment?.paymentDate }}</p>
+
+    <p><b>Time:</b> {{ payment?.paymentTime }}</p>
+
+    <hr>
+
+    <button (click)="router.navigate(['/appointments'])">
+      Back to Appointments
+    </button>
+
+  </div>
+
+</div>

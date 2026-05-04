@@ -1,0 +1,55 @@
+<div class="container mt-4">
+  <h3>Add Child</h3>
+
+    Child Name : <input class="form-control mb-2" placeholder="Name" [(ngModel)]="child.name">
+   Date Of Birth :
+<input class="form-control mb-2" type="date"
+       [(ngModel)]="child.birthDate"
+       (change)="calculateAge()">
+<!-- 
+    Age :
+<input class="form-control mb-2" [value]="child.age" readonly> -->
+    Weight : <input class="form-control mb-2" placeholder="Weight" [(ngModel)]="child.weight">
+    Height : <input class="form-control mb-2" placeholder="Height" [(ngModel)]="child.height">
+
+ <button
+  class="btn btn-success"
+  (click)="child.id ? updateChild() : addChild()"
+>
+  {{ child.id ? 'Update' : 'Add' }}
+</button>
+
+  <hr>
+
+ <h4>My Children</h4>
+
+<ul class="list-group">
+  <li
+    *ngFor="let c of children"
+    class="list-group-item d-flex justify-content-between align-items-center"
+  >
+    <div>
+      <strong>{{ c.name }}</strong> -
+      {{ getAge(c.birthDate) }} -
+      {{ c.weight }} kg -
+      {{ c.height }} cm
+    </div>
+
+    <div>
+      <button
+        class="btn btn-primary btn-sm me-2"
+        (click)="editChild(c)"
+      >
+        Edit
+      </button>
+
+      <button
+        class="btn btn-danger btn-sm"
+        (click)="deleteChild(c.id)"
+      >
+        Delete
+      </button>
+    </div>
+  </li>
+</ul>
+</div>

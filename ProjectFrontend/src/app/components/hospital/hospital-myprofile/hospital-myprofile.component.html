@@ -1,0 +1,40 @@
+<h2 class="mb-3">My Profile</h2>
+
+<div *ngIf="success" class="alert alert-success">{{ success }}</div>
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+<div class="card p-3 shadow-sm">
+
+  <div class="mb-2">
+    <label>Name</label>
+    <input class="form-control" [(ngModel)]="hospital.name" disabled>
+  </div>
+
+  <div class="mb-2">
+    <label>Email</label>
+    <input class="form-control" [(ngModel)]="hospital.email" disabled>
+  </div>
+
+  <div class="mb-2">
+    <label>Address</label>
+    <textarea class="form-control" [(ngModel)]="hospital.address"></textarea>
+  </div>
+  <div class="mb-2">
+    <label>Contact No</label>
+    <input class="form-control" [(ngModel)]="hospital.contactNo">
+  </div>
+  <div class="mb-2">
+    <label>Image URL</label>
+    <input class="form-control" [(ngModel)]="hospital.image"
+           placeholder="Enter image URL">
+  </div>
+  <div class="mb-2">
+    <label>New Password</label>
+    <input type="password" class="form-control" [(ngModel)]="hospital.password">
+  </div>
+
+  <button class="btn btn-success mt-2" (click)="updateProfile()">Update</button>
+
+  
+
+</div>

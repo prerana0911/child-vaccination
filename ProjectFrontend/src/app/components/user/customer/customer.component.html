@@ -1,0 +1,95 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center position-relative overflow-hidden py-5"
+  style="background-color: var(--bg-color);">
+  <!-- Abstract Background Elements -->
+  <div class="position-absolute top-0 start-0 w-100 h-100"
+    style="z-index: 0; opacity: 0.1; background: radial-gradient(circle at top right, var(--primary-color) 0%, transparent 40%), radial-gradient(circle at bottom left, var(--accent-color) 0%, transparent 40%); pointer-events: none;">
+  </div>
+
+  <div class="container position-relative" style="z-index: 1;">
+    <div class="row justify-content-center">
+      <div class="col-md-10 col-lg-7 col-xl-6">
+
+        <!-- Logo Header -->
+        <div class="text-center mb-4 fade-in-up">
+          <a routerLink="/home" class="text-decoration-none d-inline-block">
+            <img src="assets/logo/logo.png" alt="Logo" height="60" class="rounded-circle shadow-sm mb-3">
+            <h3 class="fw-bold text-primary mb-0">Child Vaccination</h3>
+            <p class="text-secondary small">Parent Registration</p>
+          </a>
+        </div>
+
+        <!-- Register Card -->
+        <div class="card border-0 shadow-lg rounded-4 fade-in-up" style="animation-delay: 0.1s;">
+          <div class="card-body p-4 p-md-5">
+            <h4 class="fw-bold mb-4 text-center">Create Parent Account</h4>
+
+            <div *ngIf="response" class="alert alert-success border-0 bg-success-subtle text-success rounded-3 mb-4">
+              <i class="bi bi-check-circle-fill me-2"></i> {{ response }}
+            </div>
+            <div *ngIf="error" class="alert alert-danger border-0 bg-danger-subtle text-danger rounded-3 mb-4">
+              <i class="bi bi-exclamation-circle-fill me-2"></i> {{ error }}
+            </div>
+
+            <form>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-secondary">Full Name</label>
+                  <input type="text" [(ngModel)]="customer.name" name="name" class="form-control bg-light border-0 py-2"
+                    placeholder="John Doe">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-secondary">Username</label>
+                  <input type="text" [(ngModel)]="customer.name" name="name" class="form-control bg-light border-0 py-2"
+                    placeholder="johndoe123">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-secondary">Email Address</label>
+                  <input type="email" [(ngModel)]="customer.email" name="email"
+                    class="form-control bg-light border-0 py-2" placeholder="name@example.com">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold text-secondary">Contact Number</label>
+                  <input type="number" [(ngModel)]="customer.contact" name="contact"
+                    class="form-control bg-light border-0 py-2" placeholder="10-digit number">
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label small fw-bold text-secondary">Address</label>
+                  <textarea [(ngModel)]="customer.address" name="address" class="form-control bg-light border-0 py-2"
+                    rows="2" placeholder="Complete residential address"></textarea>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label small fw-bold text-secondary">Password</label>
+                  <input type="password" [(ngModel)]="customer.password" name="password"
+                    class="form-control bg-light border-0 py-2" placeholder="Create a strong password">
+                </div>
+
+                <div class="col-12 mt-4">
+                  <button type="button" (click)="save()"
+                    class="btn btn-primary-custom w-100 py-3 text-uppercase tracking-wide shadow-sm">
+                    Register Account
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="text-center mt-4 pt-3 border-top opacity-75">
+              <p class="small text-secondary mb-0">
+                Already registered? <a routerLink="/login" class="text-primary fw-bold text-decoration-none">Login
+                  here</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <a routerLink="/home" class="text-secondary small text-decoration-none"><i class="bi bi-arrow-left me-1"></i>
+            Back to Home</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

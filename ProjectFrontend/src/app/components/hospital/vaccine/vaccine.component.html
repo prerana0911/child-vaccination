@@ -1,0 +1,47 @@
+<div class="container mt-4">
+  <h3>Add Vaccine</h3>
+   
+  Vaccine Name : <input class="form-control mb-2" placeholder="Name" [(ngModel)]="vaccine.name">
+ <label>Company</label>
+<select class="form-control mb-2" [(ngModel)]="vaccine.companyId">
+  <option value="">Select Company</option>
+
+  <option *ngFor="let c of companies" [ngValue]="c.id">
+    {{ c.name }}
+  </option>
+</select>
+  Manufacturing Date : <input class="form-control mb-2" type="date" [(ngModel)]="vaccine.mfgDate">
+  Expiry Date : <input class="form-control mb-2" type="date" [(ngModel)]="vaccine.expiryDate">
+  Week Info : <input class="form-control mb-2" placeholder="Week Info" [(ngModel)]="vaccine.weekInfo">
+  Price : <input class="form-control mb-2" placeholder="Price" [(ngModel)]="vaccine.price">
+
+   <button class="btn btn-primary"
+    (click)="vaccine.id ? updateVaccine() : addVaccine()"> {{ vaccine.id ? 'Update' : 'Add' }}
+   </button>
+
+  <hr>
+
+  <h4>My Vaccines</h4>
+
+  <ul class="list-group">
+    <li
+      *ngFor="let v of vaccines"
+      class="list-group-item d-flex justify-content-between align-items-center"
+    >
+      <div>
+        <strong>{{ v.name }}</strong> -
+        {{ v.companyName }} -
+        ₹{{ v.price }}
+      </div>
+
+      <div class="d-flex align-items-center" >
+        <button class="  btn btn-primary btn-sm me-2" (click)="editVaccine(v)">
+          Edit
+        </button>
+        <button class="btn btn-danger btn-sm"(click)="deleteVaccine(v.id)">
+          Delete
+        </button>
+      </div>
+    </li>
+  </ul>
+</div>

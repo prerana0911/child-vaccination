@@ -1,0 +1,51 @@
+<div class="container">
+
+  <h2>Child Vaccination Payment</h2>
+
+  <!-- Vaccine Info -->
+  <div class="card">
+
+    <p><b>Vaccine Name:</b> {{ vaccineName }}</p>
+
+    <p><b>Amount:</b> ₹{{ amount }}</p>
+
+    <p><b>Total Payable:</b> ₹{{ netAmount }}</p>
+
+  </div>
+
+  <!-- Payment Form -->
+  <form [formGroup]="paymentForm">
+
+    <label>Select Payment Method</label>
+
+    <select formControlName="paymentMethod">
+      <option value="CASH">Cash At Hospital</option>
+      <option value="UPI">UPI</option>
+      <option value="CARD">Card</option>
+    </select>
+
+  </form>
+
+  <!-- Stripe Info Message -->
+  <div *ngIf="paymentForm.value.paymentMethod === 'CARD'" style="color: #555; margin-top: 10px;">
+    You will be redirected to secure Stripe payment page after clicking Pay Now.
+  </div>
+
+  <!-- Pay Button -->
+  <button (click)="payNow()" [disabled]="submitting">
+
+    {{ submitting ? 'Processing...' : 'Pay Now' }}
+
+  </button>
+
+  <!--Loading -->
+  <p *ngIf="submitting">
+    Processing payment, please wait...
+  </p>
+
+  <!-- Success Message -->
+  <p style="color:green" *ngIf="successMessage">
+    {{ successMessage }}
+  </p>
+
+</div>

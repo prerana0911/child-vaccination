@@ -1,0 +1,51 @@
+<h2 class="mb-3">Manage Cities</h2>
+<div *ngIf="success" class="alert alert-success alert-dismissible fade show">
+  {{ success }}
+  <button type="button" class="btn-close" (click)="success= ''"></button>
+</div>
+
+<div *ngIf="error" class="alert alert-danger alert-dismissible fade show">
+  {{ error }}
+  <button type="button" class="btn-close" (click)="error = ''"></button>
+</div>
+
+<div class="card p-3 shadow-sm mb-4">
+  <h4>{{ isEdit ? 'Edit City' : 'Add New City' }}</h4>
+  <div class="row mt-3">
+
+    <div class="col-md-6 mb-3">
+      <label>City Name</label>
+      <input class="form-control" [(ngModel)]="newCity.name">
+    </div>
+
+
+    <div class="col-12 mt-2">
+      <button class="btn btn-primary" [disabled]="!newCity.name" *ngIf="!isEdit" (click)="addCities()">Add</button>
+      <button class="btn btn-success" *ngIf="isEdit" (click)="updateCity()">Update</button>
+      <button class="btn btn-secondary ms-2" (click)="resetForm()">Clear</button>
+    </div>
+
+  </div>
+</div>
+
+<table class="table table-bordered shadow-sm">
+  <thead class="table-light">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let c of cities">
+      <td>{{ c.id }}</td>
+      <td>{{ c.name }}</td>
+      <td>
+        
+      <button class="btn btn-sm btn-warning" (click)="editCity(c)">Edit</button>
+      <button class="btn btn-sm btn-danger ms-1" (click)="deleteCity(c.id!)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+	
